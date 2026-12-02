@@ -1193,7 +1193,113 @@ const INTEREST_ICONS = {
     ai: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 };
 
-function aboutPage() {
+// Entwurf für den Werdegang: schmale Spuren für parallel laufende Zeiträume, daneben pro Zeitabschnitt Projekte und Meilensteine
+function careerTimeline() {
+    const css = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+    const color = slug => (css.match(new RegExp('\\.theme-' + slug + '\\s*\\{[^}]*?--card-bg:\\s*([^;]+);')) || [])[1] || '#183153';
+    const lehre = { cls: 'lehre', title: 'Informatiker EFZ – Applikationsentwicklung', date: '2025 – heute', text: 'Berufslehre mit Schwerpunkt Softwareentwicklung.' };
+    const swan = { cls: 'swan', title: 'Webentwicklung bei Swan Calisthenics', date: 'Juni 2026 – heute', text: 'Ich habe die Website der Community gebaut und betreue sie – vom Design über den Mitgliederbereich bis zum Blog.' };
+    const schule = { cls: 'school', title: 'Sekundarschule', date: '2022 – 2025' };
+    const slices = [
+        { label: 'November 2026', test: /^November 2026/ },
+        { label: 'Oktober 2026', test: /^Oktober 2026/ },
+        { label: 'September 2026', test: /^September 2026/ },
+        { label: 'Mai – Juni 2026', test: /^(Mai – )?Juni 2026$/, start: swan },
+        { label: '2025 – Mai 2026', start: lehre },
+        { label: '2022 – 2025', start: schule },
+    ];
+    // Spuren: Zeilen von … bis (1-basiert, inklusive)
+    const lanes = [
+        { cls: 'lehre', lane: 1, from: 1, to: 5 },
+        { cls: 'swan', lane: 2, from: 1, to: 4 },
+        { cls: 'school', lane: 1, from: 6, to: 6 },
+    ];
+    const legend = [lehre, swan].map(m => `<span class="career-key"><span class="career-line ${m.cls}"></span>${esc(m.title.split(' – ')[0])}</span>`).join('\n');
+    const laneHtml = lanes.map(l => `<div class="career-lane ${l.cls}" style="grid-column: ${l.lane}; grid-row: ${l.from} / ${l.to + 1}"></div>`);
+    const sliceHtml = slices.map((sl, i) => {
+        const chips = sl.test ? projects.filter(p => p.category !== 'official' && sl.test.test(p.period)).map(p => `<a class="career-chip${/heute/.test(p.period) ? ' is-ongoing' : ''}" href="projekte/${p.slug}.html"><span class="career-swatch" style="background-color: ${color(p.slug)}"></span>${esc(p.title)}</a>`) : [];
+        const m = sl.start;
+        return [
+            `<div class="career-slice" style="grid-row: ${i + 1}">`,
+            `    <div class="career-date">${esc(sl.label)}</div>`,
+            ...(chips.length ? ['    <div class="career-chips">', ...chips.map(c => `        ${c}`), '    </div>'] : []),
+            ...(m ? [
+                `    <div class="career-start ${m.cls}">`,
+                `        <span class="career-start-label">Start</span>`,
+                `        <h3>${esc(m.title)}</h3>`,
+                `        <div class="career-start-date">${esc(m.date)}</div>`,
+                ...(m.text ? [`        <p>${esc(m.text)}</p>`] : []),
+                '    </div>',
+            ] : []),
+            '</div>',
+        ].join('\n');
+    });
+    return [
+        '<div class="career-legend" aria-hidden="true">',
+        indent(legend, 4),
+        '    <span class="career-key career-key-note">laufen parallel</span>',
+        '    <span class="career-key"><span class="ongoing-dot"></span>läuft noch</span>',
+        '</div>',
+        '<div class="career">',
+        indent([...laneHtml, ...sliceHtml].join('\n'), 4),
+        '</div>',
+    ].join('\n');
+}
+
+// Entwurf 2 für den Werdegang: waagerechter Zeitstrahl mit Pfeilen, Symbolen und Texten abwechselnd oben und unten (auf dem Handy seitlich wischbar)
+function zeitstrahl() {
+    const css = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+    const color = slug => (css.match(new RegExp('\\.theme-' + slug + '\\s*\\{[^}]*?--card-bg:\\s*([^;]+);')) || [])[1] || '#183153';
+    const ICONS = {
+        book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',
+        code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+        flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+        grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+        star: '<path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16.8 6.4 20.1l1.4-6.3L3 9.5l6.4-.6z"/>',
+        check: '<path d="M5 12.5l5 5 9-10"/>',
+    };
+    const byPeriod = test => projects.filter(p => p.category !== 'official' && test.test(p.period));
+    const items = [
+        { icon: 'book', color: '#74c0fc', title: '2022 – 2025', sub: 'Sekundarschule' },
+        { icon: 'code', color: '#748ffc', title: '2025', sub: 'Informatiker EFZ', text: 'Berufslehre mit Schwerpunkt Softwareentwicklung.', lehre: true },
+        { icon: 'flag', color: '#9775fa', title: 'Mai – Juni 2026', sub: 'Swan Calisthenics', text: 'Ich habe die Website der Community gebaut und betreue sie.', chips: byPeriod(/^(Mai – )?Juni 2026$/), lehre: true, swan: true },
+        { icon: 'grid', color: '#b266e0', title: 'September 2026', chips: byPeriod(/^September 2026/), lehre: true, swan: true },
+        { icon: 'star', color: '#d6459f', title: 'Oktober 2026', chips: byPeriod(/^Oktober 2026/), lehre: true, swan: true },
+        { icon: 'check', color: '#ff6b9d', title: 'November 2026', chips: byPeriod(/^November 2026/), lehre: true, swan: true },
+    ];
+    const li = items.map((it, i) => [
+        `<li class="zt-item${it.lehre ? ' has-lehre' : ''}${it.swan ? ' has-swan' : ''}" style="--n: ${i + 1}; --c: ${it.color}">`,
+        '    <div class="zt-chev"></div>',
+        `    <div class="zt-pin"><span class="zt-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[it.icon]}</svg></span></div>`,
+        '    <div class="zt-text">',
+        `        <h3>${esc(it.title)}</h3>`,
+        ...(it.sub ? [`        <div class="zt-sub">${esc(it.sub)}</div>`] : []),
+        ...(it.text ? [`        <p>${esc(it.text)}</p>`] : []),
+        ...(it.chips && it.chips.length ? [
+            '        <div class="zt-chips">',
+            ...it.chips.map(p => `            <a class="zt-chip${/heute/.test(p.period) ? ' is-ongoing' : ''}" href="projekte/${p.slug}.html"><span class="career-swatch" style="background-color: ${color(p.slug)}"></span>${esc(p.title)}</a>`),
+            '        </div>',
+        ] : []),
+        '    </div>',
+        '</li>',
+    ].join('\n')).join('\n');
+    return [
+        '<div class="zt">',
+        '    <div class="career-legend" aria-hidden="true">',
+        '        <span class="career-key"><span class="career-line lehre"></span>Lehre seit 2025</span>',
+        '        <span class="career-key"><span class="career-line swan"></span>Swan Calisthenics seit Juni 2026</span>',
+        '        <span class="career-key career-key-note">laufen parallel</span>',
+        '        <span class="career-key"><span class="ongoing-dot"></span>läuft noch</span>',
+        '    </div>',
+        '    <ol class="zt-track">',
+        indent(li, 8),
+        '        <li class="zt-lanes" aria-hidden="true"><span class="zt-lane lehre"></span><span class="zt-lane swan"></span></li>',
+        '    </ol>',
+        '</div>',
+    ].join('\n');
+}
+
+function aboutPage(draft = false) {
     const intro = 'Ich bin Nicolas, Informatiker in Ausbildung (EFZ Applikationsentwicklung, seit 2025). Am liebsten baue ich Dinge fürs Web – von der Website meiner Calisthenics-Community bis zu kleinen Tools und Spielen im Browser. Neue Tools probiere ich gern aus, gerade im Bereich KI.';
     const facts = [
         ['Ausbildung', 'Informatiker EFZ – Applikationsentwicklung'],
@@ -1240,12 +1346,21 @@ ${indent(tags(list), 8)}
     <p>${esc(item.text)}</p>
 </div>`).join('\n');
 
+    const werdegangHtml = draft === 'zeitstrahl'
+        ? indent(zeitstrahl(), 20)
+        : draft
+        ? indent(careerTimeline(), 20)
+        : `                    <div class="timeline">
+${indent(timelineItems, 24)}
+                    </div>`;
+
     return `<!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Über mich – Nicolas Brand</title>
+    <title>Über mich${draft ? ' (Entwurf)' : ''} – Nicolas Brand</title>${draft ? `
+    <meta name="robots" content="noindex">` : ''}
     <meta name="description" content="Über Nicolas Brand: Werdegang, Skills und Interessen.">
 ${appHead('./')}
 ${FONT_LINKS}
@@ -1278,9 +1393,7 @@ ${indent(factItems, 16)}
                 <!-- --- Timeline --- -->
                 <section>
                     <h2>Werdegang</h2>
-                    <div class="timeline">
-${indent(timelineItems, 24)}
-                    </div>
+${werdegangHtml}
                 </section>
 
                 <!-- --- Skills --- -->
@@ -1421,6 +1534,8 @@ const list = 'const PRECACHE = [\n' + precache.map(f => `    '${f.startsWith('./
 fs.writeFileSync(swPath, sw.replace(/(\/\/ PRECACHE-START[^\n]*\n)[\s\S]*?(\n\/\/ PRECACHE-END)/, `$1${list}$2`));
 
 fs.writeFileSync(path.join(ROOT, 'ueber-mich.html'), aboutPage());
+fs.writeFileSync(path.join(ROOT, 'ueber-mich-entwurf.html'), aboutPage(true));
+fs.writeFileSync(path.join(ROOT, 'ueber-mich-entwurf-2.html'), aboutPage('zeitstrahl'));
 fs.writeFileSync(path.join(ROOT, 'kontakt.html'), contactPage());
 fs.writeFileSync(indexPath, index);
 console.log('ok', projects.length);
