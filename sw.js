@@ -13,6 +13,8 @@ const PRECACHE = [
     './kontakt.html',
     './manifest.webmanifest',
     './projekte/swan-calisthenics.html',
+    './projekte/batverse.html',
+    './projekte/platformer.html',
     './projekte/random.html',
     './projekte/adventskalender.html',
     './projekte/minecraft-creations.html',

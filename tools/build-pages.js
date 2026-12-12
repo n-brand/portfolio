@@ -54,6 +54,65 @@ const projects = [
         ],
     },
     {
+        slug: 'batverse', category: 'current',
+        title: 'Batverse',
+        card: 'Wayne Manor, Batcave und Gotham als begehbare 3D-Welt im Browser – mit Fahrzeugen zum Fahren und Fliegen.',
+        lead: 'Wayne Manor als begehbare 3D-Welt im Browser, inzwischen mit Batcave, Gotham City, Fahrzeugen zum Fahren und Fliegen und einem Handy im Spiel.',
+        period: 'November 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/Batverse/', code: 'https://github.com/n-brand/Batverse', updated: '2026-12-12',
+        about: [
+            'Das Projekt begann als „Wayne Manor 3D“: das Anwesen als begehbare Szene, gebaut nach Lageplänen. Weil es mehr als die Villa geworden ist, heißt es seit dem 12. November Batverse. Man läuft zu Fuß, fliegt als Geist durch die Welt, steigt in Fahrzeuge ein oder fährt mit Aufzügen und Garagenrampe in die Batcave.',
+            'Zum Anwesen gehören Plateau mit Schloss, Heckenlabyrinth, Pool und Tiefgarage, eine Serpentinenstraße den Hang hinunter und die Batcave auf zwei Ebenen mit Hangars und Höhlensee. Dazu kommt Gotham City mit großer Stadtkarte. Das Projekt wächst schrittweise, deshalb steht der Status auf „In Arbeit“.',
+        ],
+        features: [
+            'Wayne Manor auf einem Plateau mit Heckenlabyrinth, Pool, Tennisplatz und Tiefgarage',
+            'Batcave auf zwei Ebenen mit Hangars, Medical Bay, Höhlensee, Steg und Boot',
+            'Autoaufzug, Personenaufzug und Garagenrampe',
+            'Zehn Fahrzeuge zum Fahren, dazu Boot, Batwing und Kampfjet zum Fliegen',
+            'Gotham City mit großer Stadtkarte und Minikarte',
+            'Handy im Spiel mit Internet, Bank und Garage',
+            'Tag und Nacht, Einstellungen für Detailgrad, Auflösung und Schatten',
+            'Steuerung am PC mit Tastatur und Maus, am Handy mit Joysticks',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+        techNotes: [
+            '3D-Szene mit three.js, ohne Build-Tools',
+            'Eine index.html lädt die Skripte, nach Themen in Ordnern geordnet (Gelände, Straßen, Haus, Höhle, Fahrzeuge …)',
+            'Gebaut nach Lageplänen: ein Kartenpixel entspricht 0,2 Metern',
+            'Werkstatt als Teststrecke für die Fahrzeugmodelle',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'platformer', category: 'current',
+        title: '2D Parkour',
+        card: 'Parkour-Spiel in der Seitenansicht: laufen, springen, Kanten greifen und Saltos – an Land und unter Wasser.',
+        lead: 'Ein 2D-Parkour-Spiel im Browser: laufen, springen, rutschen, Kanten greifen und Saltos, dazu Lianen, Eis, Kisten, TNT und eine Unterwasserwelt.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/platformer/', code: 'https://github.com/n-brand/platformer', updated: '2026-12-12',
+        about: [
+            'Das Spielprinzip ist von Plonky und Dreadhead Parkour inspiriert, Figur, Levels und Grafik sind eigen. Zuerst werden die Mechaniken geklärt: Im Testlevel zeigt jede Mechanik einmal mit einem nummerierten Hinweis, wie sie funktioniert. Danach folgen echte Levels, deshalb steht der Status auf „In Arbeit“.',
+            'Neben Land gibt es ein Testlevel unter Wasser mit Schiffswrack, Hai, Orca, Oktopus und Kraken. Auf dem Startbildschirm lassen sich Spielen, Entwicklung, Bauen, Plan und Aussehen wählen.',
+        ],
+        features: [
+            'Laufen, Springen, Rutschen, Kantenhängen, Salto und Abrollen',
+            'Trampoline, Leitern und Lianen mit Schwung',
+            'Eis, Kisten zum Schieben und Ziehen, TNT mit Kettenreaktion, Hebel, Tore und Schlüsseltüren',
+            'Unterwasserwelt mit Schiffswrack, Strömung, Quallen, Hai, Orca, Oktopus und Kraken',
+            'Bauen: eigene Strecken aus Bausteinen, an Land oder unter Wasser',
+            'Aussehen: Farben der Figur ändern',
+            'Spielstand, Notizen und Strecken bleiben im Browser gespeichert',
+        ],
+        tech: ['HTML', 'JavaScript', 'Canvas'],
+        techNotes: [
+            'Eine einzelne HTML-Datei mit Canvas 2D, ohne Build und ohne Bibliotheken',
+            'Levels als Ketten von Bausteinen, gezeichnet aus Zeichen-Karten (Kachel 32 Pixel)',
+            'Dunkelheit in Höhlen wird in einem Drittel der Auflösung gezeichnet (Leistung)',
+            'Testen mit ?debug',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
         slug: 'random', category: 'current',
         title: 'random',
         card: 'Sammlung kleiner Experimente: begehbare 3D-Welten wie Wayne Manor und Villa, Präsentationen, Minecraft-Tools und Lernseiten – als App installierbar.',
@@ -615,6 +674,48 @@ const ART = {
         </g>
         <path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd43b"/>
         <path d="M214 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+    </svg>`,
+    batverse: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <path d="M112 118L128 118L150 58L90 58Z" fill="#ffd43b" opacity=".14"/>
+        <circle cx="120" cy="38" r="30" fill="#ffd43b"/>
+        <path d="M94 38C100 31 109 33 113 37L120 31L127 37C131 33 140 31 146 38C144 45 139 47 134 46C132 49 127 51 123 48L120 54L117 48C113 51 108 49 106 46C101 47 96 45 94 38Z" fill="#12151f"/>
+        <g fill="#262b3d">
+            <rect x="0" y="92" width="22" height="48"/><rect x="22" y="80" width="18" height="60"/><rect x="40" y="100" width="20" height="40"/>
+            <rect x="60" y="88" width="16" height="52"/><rect x="76" y="108" width="28" height="32"/><rect x="104" y="102" width="32" height="38"/>
+            <rect x="136" y="90" width="18" height="50"/><rect x="154" y="76" width="20" height="64"/><rect x="174" y="98" width="22" height="42"/>
+            <rect x="196" y="86" width="16" height="54"/><rect x="212" y="96" width="28" height="44"/>
+        </g>
+        <g fill="#ffd43b" opacity=".85">
+            <rect x="26" y="88" width="4" height="5"/><rect x="32" y="100" width="4" height="5"/><rect x="5" y="102" width="4" height="5"/><rect x="13" y="114" width="4" height="5"/>
+            <rect x="64" y="96" width="4" height="5"/><rect x="66" y="112" width="4" height="5"/><rect x="108" y="110" width="4" height="5"/><rect x="124" y="118" width="4" height="5"/>
+            <rect x="158" y="86" width="4" height="5"/><rect x="164" y="102" width="4" height="5"/><rect x="140" y="100" width="4" height="5"/><rect x="180" y="108" width="4" height="5"/>
+            <rect x="200" y="96" width="4" height="5"/><rect x="218" y="106" width="4" height="5"/><rect x="226" y="118" width="4" height="5"/>
+        </g>
+        <path d="M30 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".7"/>
+        <path d="M206 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".7"/>
+    </svg>`,
+    platformer: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <g fill="#9a6232">
+            <rect x="10" y="100" width="62" height="36" rx="4"/><rect x="96" y="84" width="48" height="52" rx="4"/><rect x="168" y="68" width="62" height="68" rx="4"/>
+        </g>
+        <g fill="#5cbf3a">
+            <rect x="10" y="100" width="62" height="9" rx="4"/><rect x="96" y="84" width="48" height="9" rx="4"/><rect x="168" y="68" width="62" height="9" rx="4"/>
+        </g>
+        <g fill="#7a4a21">
+            <rect x="22" y="116" width="8" height="8"/><rect x="48" y="122" width="8" height="8"/><rect x="108" y="106" width="8" height="8"/><rect x="124" y="120" width="8" height="8"/><rect x="186" y="92" width="8" height="8"/><rect x="208" y="108" width="8" height="8"/>
+        </g>
+        <path d="M76 134l5-14 5 14zM86 134l5-14 5 14z" fill="#dee2e6"/>
+        <path d="M146 134l5-14 5 14zM156 134l5-14 5 14z" fill="#dee2e6"/>
+        <path d="M60 78Q84 44 104 68" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".85"/>
+        <path d="M120 38l3.2 7 7.6.8-5.7 5 1.7 7.5-6.8-3.9-6.8 3.9 1.7-7.5-5.7-5 7.6-.8z" fill="#ffd43b"/>
+        <g transform="translate(78 56) rotate(-18)">
+            <path d="M0 22L-9 34M0 22L9 30" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <rect x="-7" y="6" width="14" height="19" rx="6" fill="#ff6b6b"/>
+            <circle cx="0" cy="0" r="8" fill="#ffd43b"/>
+            <path d="M-7 12L-15 6M7 12L15 18" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <path d="M30 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <path d="M208 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
     </svg>`,
     random: `<svg viewBox="0 0 240 140" aria-hidden="true">
         <ellipse cx="92" cy="92" rx="26" ry="3.6" fill="#7a2b90" opacity=".45"/>
