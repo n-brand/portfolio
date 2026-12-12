@@ -115,22 +115,24 @@ const projects = [
     {
         slug: 'random', category: 'current',
         title: 'random',
-        card: 'Sammlung kleiner Experimente: begehbare 3D-Welten wie Wayne Manor und Villa, Präsentationen, Minecraft-Tools und Lernseiten – als App installierbar.',
+        card: 'Sammlung kleiner Experimente: begehbare 3D-Welten wie Haus, Villa und Wayne-Berg, Minecraft-Tools, Präsentationen und Lernseiten – als App installierbar.',
         lead: 'Ein Sammelprojekt für Ideen ohne eigenes Projekt: Die Startseite listet begehbare 3D-Welten, Präsentationen, Blockbench-Werkzeuge und Prüfungsvorbereitung als Karten und lässt sich als App installieren.',
         period: 'Oktober 2026 – heute', status: 'Live',
-        live: 'https://n-brand.github.io/random/', code: 'https://github.com/n-brand/random', updated: '2026-11-10',
+        live: 'https://n-brand.github.io/random/', code: 'https://github.com/n-brand/random', updated: '2026-12-12',
         about: [
             'random ist mein Ort für Ideen, die kein eigenes Projekt brauchen. Jede Sache bekommt einen eigenen Ordner mit einer Seite und erscheint auf der Übersicht mit Beschreibung, Datum und Tags.',
-            'Den Kern bilden begehbare 3D-Welten, ganz aus Code mit Three.js gebaut: Haus, Villa mit Pool, ein Wohnwagen, der sich zur Villa ausklappt, ein Berg mit Wayne Manor und Batcave sowie Wayne Manor nach Lageplänen mit Tiefgarage und fahrbaren Fahrzeugen. Dazu kommen die Superhelden als drehbare 3D-Modelle.',
-            'Daneben gibt es eigene Bereiche: Blockbench mit Resource Packs, Cowboyhut und einem Pack-Viewer für Minecraft sowie eine Prüfungsvorbereitung mit Lernkarten und Quiz.',
+            'Den Kern bilden begehbare 3D-Welten, ganz aus Code mit Three.js gebaut: Haus und Villa mit Pool, ein Wohnwagen, der sich zur Villa ausklappt, und ein Berg mit Wayne Manor und Batcave hinter einem Wasserfall. Dazu kommen die Superhelden als drehbare 3D-Modelle.',
+            'Daneben gibt es eigene Bereiche: Blockbench mit Resource Pack, Cowboyhut und einem Pack-Viewer für Minecraft sowie eine Prüfungsvorbereitung mit Lernkarten und Quiz.',
+            'Wenn aus einer Idee ein eigenes Projekt wird, zieht sie aus. Batverse und 2D Parkour sind inzwischen eigene Projekte mit eigenem Repo und stehen in der Übersicht nur noch als Verweis.',
         ],
         features: [
             'Übersicht mit Filter (Sachen/Tests), Suche und Vorschaubildern',
             'Begehbare 3D-Welten mit Tag und Nacht, am PC mit WASD, am Handy mit zwei Joysticks',
-            'Wayne Manor mit Batcave, Tiefgarage, Geistmodus und fahrbaren Fahrzeugen',
+            'Wayne-Berg mit Batcave hinter dem Wasserfall, Aufzug und Bat-Signal bei Nacht',
             'Wohnwagen, der sich auf Knopfdruck zur Villa ausklappt',
             'Retro-Game-Hub-Präsentationen und Superhelden 3D',
             'Blockbench-Bereich mit Resource Pack und Pack-Viewer, Prüfungsvorbereitung mit Lernkarten und Quiz',
+            'Verweise auf die ausgezogenen Projekte Batverse und 2D Parkour',
             'Als App installierbar und offline nutzbar',
         ],
         tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'PWA'],
@@ -627,6 +629,15 @@ const BIG_MAC = [
     ['', '', '', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '', '', ''],
 ];
 
+// Fledermaus des Batsignals: halbe Kontur aus dem Batverse (BAT_SIGNAL_PTS in js/gotham/gotham-polizei.js), gespiegelt
+const BAT_SIGNAL_PTS = [[0, -0.16], [0.05, -0.3], [0.09, -0.18], [0.3, -0.24], [0.62, -0.34], [1, -0.05], [0.78, 0.02], [0.66, 0.24], [0.5, 0.08], [0.36, 0.3], [0.22, 0.12], [0, 0.36]];
+const batPath = (cx, cy, w) => {
+    const s = w / 2, r = v => +v.toFixed(2);
+    const right = BAT_SIGNAL_PTS.map(([x, y]) => [cx + x * s, cy + y * s]);
+    const left = BAT_SIGNAL_PTS.slice(0, -1).reverse().map(([x, y]) => [cx - x * s, cy + y * s]);
+    return 'M' + [...right, ...left].map(([x, y]) => `${r(x)} ${r(y)}`).join('L') + 'Z';
+};
+
 const ART = {
     'swan-calisthenics': `<svg viewBox="0 0 240 140" aria-hidden="true">
         <defs><radialGradient id="glow-swan"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient></defs>
@@ -676,15 +687,20 @@ const ART = {
         <path d="M214 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
     </svg>`,
     batverse: `<svg viewBox="0 0 240 140" aria-hidden="true">
-        <path d="M112 118L128 118L150 58L90 58Z" fill="#ffd43b" opacity=".14"/>
-        <circle cx="120" cy="38" r="30" fill="#ffd43b"/>
-        <path d="M94 38C100 31 109 33 113 37L120 31L127 37C131 33 140 31 146 38C144 45 139 47 134 46C132 49 127 51 123 48L120 54L117 48C113 51 108 49 106 46C101 47 96 45 94 38Z" fill="#12151f"/>
+        <defs>
+            <radialGradient id="bv-glow"><stop offset="0" stop-color="#ffecaa"/><stop offset=".62" stop-color="#ffe28c" stop-opacity=".85"/><stop offset="1" stop-color="#ffe28c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="bv-beam" gradientUnits="userSpaceOnUse" x1="164" y1="74" x2="118" y2="50"><stop offset="0" stop-color="#fff1c0" stop-opacity=".85"/><stop offset="1" stop-color="#fff1c0" stop-opacity=".22"/></linearGradient>
+        </defs>
+        <path d="M164 74L96 50L142 64Z" fill="url(#bv-beam)"/>
+        <ellipse cx="118" cy="40" rx="44" ry="27" fill="url(#bv-glow)"/>
+        <path d="${batPath(118, 41, 54)}" fill="#000000"/>
         <g fill="#262b3d">
             <rect x="0" y="92" width="22" height="48"/><rect x="22" y="80" width="18" height="60"/><rect x="40" y="100" width="20" height="40"/>
             <rect x="60" y="88" width="16" height="52"/><rect x="76" y="108" width="28" height="32"/><rect x="104" y="102" width="32" height="38"/>
             <rect x="136" y="90" width="18" height="50"/><rect x="154" y="76" width="20" height="64"/><rect x="174" y="98" width="22" height="42"/>
             <rect x="196" y="86" width="16" height="54"/><rect x="212" y="96" width="28" height="44"/>
         </g>
+        <rect x="160" y="71" width="10" height="5" rx="2" fill="#4a4f66"/>
         <g fill="#ffd43b" opacity=".85">
             <rect x="26" y="88" width="4" height="5"/><rect x="32" y="100" width="4" height="5"/><rect x="5" y="102" width="4" height="5"/><rect x="13" y="114" width="4" height="5"/>
             <rect x="64" y="96" width="4" height="5"/><rect x="66" y="112" width="4" height="5"/><rect x="108" y="110" width="4" height="5"/><rect x="124" y="118" width="4" height="5"/>
