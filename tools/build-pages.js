@@ -54,6 +54,34 @@ const projects = [
         ],
     },
     {
+        slug: 'learn', category: 'current',
+        title: 'Learn',
+        card: 'Lern-Quizzes nach Modul im Browser: mit Erklärung zu jeder Antwort, Wiederholen falscher Fragen und Offline-Betrieb.',
+        lead: 'Eine Übersicht mit Lern-Quizzes nach Modul: Man sucht oder filtert ein Quiz, bekommt zu jeder Antwort sofort eine Erklärung und kann falsche Fragen gezielt wiederholen.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/learn/', code: 'https://github.com/n-brand/learn', updated: '2026-12-17',
+        about: [
+            'Learn läuft auf PC und Handy, lässt sich als App installieren und funktioniert nach dem ersten Besuch auch offline. Der Fortschritt wird auf dem Gerät gespeichert, angefangene Quizzes gehen später an derselben Stelle weiter.',
+            'Das erste Quiz ist „Cloud-Grundlagen“ zum Modul M346. Neue Quizzes sind einfache JSON-Dateien mit Titel, Modul, Beschreibung und Fragen, die Antworten werden bei jedem Durchgang gemischt. Das Projekt ist ganz neu und wächst mit weiteren Quizzes.',
+        ],
+        features: [
+            'Übersicht mit Suche und Filter nach Modul',
+            'Sofortige Auflösung mit Erklärung zu jeder Antwort',
+            'Falsche Fragen gezielt wiederholen',
+            'Fortschritt wird auf dem Gerät gespeichert',
+            'Hell- und Dunkelmodus',
+            'Als App installierbar und offline nutzbar',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'JSON', 'PWA'],
+        techNotes: [
+            'Quizzes als JSON-Dateien, neue Quizzes ohne Änderung am Code',
+            'Logik mit automatischen Tests (Node)',
+            'Schrift Nunito liegt selbst auf dem Server, keine externen Anfragen',
+            'Service Worker für den Offline-Betrieb',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
         slug: 'batverse', category: 'current',
         title: 'Batverse',
         card: 'Wayne Manor, Batcave und Gotham als begehbare 3D-Welt im Browser – mit Fahrzeugen zum Fahren und Fliegen.',
@@ -380,6 +408,33 @@ const projects = [
         ],
     },
     {
+        slug: 'm346-lernhilfe', category: 'school', private: true,
+        title: 'M346 Lernhilfe',
+        card: 'Quiz-App zum Modul 346 (Cloud-Lösungen, AWS): Fragen zu allen Kompetenznachweisen, mit Statistik und Lernjournal – als App installierbar.',
+        lead: 'Eine Lernhilfe zum Modul 346 „Cloud-Lösungen konzipieren und realisieren“: Multiple-Choice-Quiz mit 316 Fragen zu neun Themen, Statistik und Lernjournal, als App installierbar und offline nutzbar.',
+        period: 'November 2026 – heute', status: 'In Arbeit',
+        live: null, code: null, updated: '2026-11-12',
+        about: [
+            'Zum Üben vor den Fachgesprächen gibt es ein Quiz mit 316 Fragen, aufgeteilt nach den neun Kompetenznachweisen KN01 bis KN09, von Virtualisierung über IaaS und IaC, Netzwerk und Speicherarten bis zu Skalierung, PaaS und FaaS und Kostenberechnungen. Das Quiz lässt sich nach Thema filtern, die Anzahl der Fragen ist wählbar.',
+            'Nach dem Prüfen erscheint eine Erklärung. Das Lernjournal kann Einträge erfassen und als Markdown exportieren, die Statistik zeigt die Trefferquote gesamt und pro Thema. Das Repo ist privat, deshalb gibt es hier keinen Live-Link.',
+        ],
+        features: [
+            'Multiple-Choice-Quiz mit Einfach- und Mehrfachauswahl',
+            'Themenfilter nach Kompetenznachweis und wählbare Fragenanzahl',
+            'Erklärung nach dem Prüfen, optional mit Screenshots zum Vergrößern',
+            'Statistik mit Trefferquote gesamt und pro Thema',
+            'Lernjournal: Einträge erfassen, bearbeiten, löschen und als Markdown kopieren oder herunterladen',
+            'Als App installierbar und offline nutzbar',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'PWA'],
+        techNotes: [
+            'Reines HTML, CSS und JavaScript ohne Framework',
+            'Fragen als Daten in je einer Datei pro Kompetenznachweis',
+            'Journal und Ergebnisse im Browser-Speicher (localStorage)',
+            'Service Worker für den Offline-Betrieb',
+        ],
+    },
+    {
         slug: 'escape-room', category: 'school',
         title: 'Escape Room',
         card: 'Prototyp eines Point-and-Click-Spiels: ein Haus mit klickbaren Räumen.',
@@ -685,6 +740,56 @@ const ART = {
         </g>
         <path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd43b"/>
         <path d="M214 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+    </svg>`,
+    'm346-lernhilfe': `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="40" y="28" width="132" height="104" rx="14" fill="#c3c6d1"/>
+        <rect x="40" y="22" width="132" height="104" rx="14" fill="#ffffff"/>
+        <rect x="54" y="36" width="72" height="7" rx="3.5" fill="#183153"/>
+        <rect x="54" y="48" width="104" height="5" rx="2.5" fill="#c3c6d1"/>
+        <rect x="54" y="60" width="104" height="16" rx="8" fill="#edf2ff"/>
+        <circle cx="66" cy="68" r="5" fill="none" stroke="#91a7ff" stroke-width="2.4"/>
+        <rect x="78" y="66" width="52" height="4" rx="2" fill="#c3c6d1"/>
+        <rect x="54" y="80" width="104" height="16" rx="8" fill="#d3f9d8"/>
+        <circle cx="66" cy="88" r="6" fill="#40c057"/>
+        <path d="M62.8 88l2.4 2.4 4-4.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="78" y="86" width="64" height="4" rx="2" fill="#8ce99a"/>
+        <rect x="54" y="100" width="104" height="16" rx="8" fill="#edf2ff"/>
+        <circle cx="66" cy="108" r="5" fill="none" stroke="#91a7ff" stroke-width="2.4"/>
+        <rect x="78" y="106" width="40" height="4" rx="2" fill="#c3c6d1"/>
+        <g fill="#ffffff">
+            <circle cx="186" cy="52" r="13"/><circle cx="203" cy="43" r="17"/><circle cx="220" cy="54" r="12"/><rect x="186" y="52" width="34" height="13" rx="6.5"/>
+        </g>
+        <path d="M203 46v13M197.5 54l5.5 5.5 5.5-5.5" fill="none" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="198" cy="100" r="15" fill="#ffd43b"/>
+        <path d="M191 100l5 5 9-10" fill="none" stroke="#183153" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 26l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <circle cx="26" cy="92" r="3" fill="#ffd43b"/>
+    </svg>`,
+    learn: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="32" y="14" width="176" height="26" rx="13" fill="#ffffff"/>
+        <circle cx="52" cy="27" r="6" fill="none" stroke="#a61e4d" stroke-width="2.6"/>
+        <path d="M56.5 31.5l5 5" stroke="#a61e4d" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="70" y="24" width="64" height="6" rx="3" fill="#ffdeeb"/>
+        <g transform="rotate(-6 56 88)">
+            <rect x="22" y="58" width="68" height="64" rx="12" fill="#1864ab"/>
+            <rect x="22" y="53" width="68" height="64" rx="12" fill="#74c0fc"/>
+            <g fill="#ffffff"><circle cx="45" cy="80" r="8"/><circle cx="55" cy="75" r="10"/><circle cx="67" cy="81" r="7"/><rect x="45" y="80" width="22" height="8" rx="4"/></g>
+            <rect x="34" y="100" width="44" height="6" rx="3" fill="#ffffff" opacity=".5"/><rect x="34" y="100" width="26" height="6" rx="3" fill="#ffffff"/>
+        </g>
+        <rect x="86" y="54" width="68" height="68" rx="12" fill="#2b8a3e"/>
+        <rect x="86" y="49" width="68" height="68" rx="12" fill="#8ce99a"/>
+        <path d="M110 72l-10 11 10 11M130 72l10 11-10 11M124 68l-8 30" fill="none" stroke="#183153" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="98" y="104" width="44" height="6" rx="3" fill="#183153" opacity=".25"/><rect x="98" y="104" width="34" height="6" rx="3" fill="#183153"/>
+        <g transform="rotate(6 184 88)">
+            <rect x="150" y="58" width="68" height="64" rx="12" fill="#e0a800"/>
+            <rect x="150" y="53" width="68" height="64" rx="12" fill="#ffd43b"/>
+            <path d="M168 70h14a4 4 0 0 1 4 4v22a4 4 0 0 0-4-4h-14zM200 70h-14a4 4 0 0 0-4 4v22a4 4 0 0 1 4-4h14z" fill="#183153"/>
+            <rect x="162" y="100" width="44" height="6" rx="3" fill="#183153" opacity=".25"/><rect x="162" y="100" width="12" height="6" rx="3" fill="#183153"/>
+        </g>
+        <circle cx="118" cy="128" r="7" fill="#a9e34b"/>
+        <path d="M114.5 128l2.5 2.5 4.5-5" fill="none" stroke="#183153" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <path d="M222 126l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
     </svg>`,
     batverse: `<svg viewBox="0 0 240 140" aria-hidden="true">
         <defs>
@@ -1099,7 +1204,7 @@ const links = (p, withCode) => {
     const out = [];
     if (p.live) out.push(`<a href="${p.live}" ${ext} class="project-link primary">Live ansehen</a>`);
     if (p.code && withCode) out.push(`<a href="${p.code}" ${ext} class="project-link">Code</a>`);
-    if (!out.length && !p.live && !p.code) out.push('<span class="project-link soon">Bald spielbar</span>');
+    if (!out.length && !p.live && !p.code) out.push(`<span class="project-link soon">${p.private ? 'Privates Repo' : 'Bald spielbar'}</span>`);
     return out.join('\n');
 };
 
