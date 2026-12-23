@@ -54,6 +54,93 @@ const projects = [
         ],
     },
     {
+        slug: 'learn', category: 'current',
+        title: 'Learn',
+        card: 'Lern-Quizzes nach Modul im Browser: mit Erklärung zu jeder Antwort, Wiederholen falscher Fragen und Offline-Betrieb.',
+        lead: 'Eine Übersicht mit Lern-Quizzes nach Modul: Man sucht oder filtert ein Quiz, bekommt zu jeder Antwort sofort eine Erklärung und kann falsche Fragen gezielt wiederholen.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/learn/', code: 'https://github.com/n-brand/learn', updated: '2026-12-17',
+        about: [
+            'Learn läuft auf PC und Handy, lässt sich als App installieren und funktioniert nach dem ersten Besuch auch offline. Der Fortschritt wird auf dem Gerät gespeichert, angefangene Quizzes gehen später an derselben Stelle weiter.',
+            'Das erste Quiz ist „Cloud-Grundlagen“ zum Modul M346. Neue Quizzes sind einfache JSON-Dateien mit Titel, Modul, Beschreibung und Fragen, die Antworten werden bei jedem Durchgang gemischt. Das Projekt ist ganz neu und wächst mit weiteren Quizzes.',
+        ],
+        features: [
+            'Übersicht mit Suche und Filter nach Modul',
+            'Sofortige Auflösung mit Erklärung zu jeder Antwort',
+            'Falsche Fragen gezielt wiederholen',
+            'Fortschritt wird auf dem Gerät gespeichert',
+            'Hell- und Dunkelmodus',
+            'Als App installierbar und offline nutzbar',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'JSON', 'PWA'],
+        techNotes: [
+            'Quizzes als JSON-Dateien, neue Quizzes ohne Änderung am Code',
+            'Logik mit automatischen Tests (Node)',
+            'Schrift Nunito liegt selbst auf dem Server, keine externen Anfragen',
+            'Service Worker für den Offline-Betrieb',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'batverse', category: 'current',
+        title: 'Batverse',
+        card: 'Wayne Manor, Batcave und Gotham als begehbare 3D-Welt im Browser – mit Fahrzeugen zum Fahren und Fliegen.',
+        lead: 'Wayne Manor als begehbare 3D-Welt im Browser, inzwischen mit Batcave, Gotham City, Fahrzeugen zum Fahren und Fliegen und einem Handy im Spiel.',
+        period: 'November 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/Batverse/', code: 'https://github.com/n-brand/Batverse', updated: '2026-12-12',
+        about: [
+            'Das Projekt begann als „Wayne Manor 3D“: das Anwesen als begehbare Szene, gebaut nach Lageplänen. Weil es mehr als die Villa geworden ist, heißt es seit dem 12. November Batverse. Man läuft zu Fuß, fliegt als Geist durch die Welt, steigt in Fahrzeuge ein oder fährt mit Aufzügen und Garagenrampe in die Batcave.',
+            'Zum Anwesen gehören Plateau mit Schloss, Heckenlabyrinth, Pool und Tiefgarage, eine Serpentinenstraße den Hang hinunter und die Batcave auf zwei Ebenen mit Hangars und Höhlensee. Dazu kommt Gotham City mit großer Stadtkarte. Das Projekt wächst schrittweise, deshalb steht der Status auf „In Arbeit“.',
+        ],
+        features: [
+            'Wayne Manor auf einem Plateau mit Heckenlabyrinth, Pool, Tennisplatz und Tiefgarage',
+            'Batcave auf zwei Ebenen mit Hangars, Medical Bay, Höhlensee, Steg und Boot',
+            'Autoaufzug, Personenaufzug und Garagenrampe',
+            'Zehn Fahrzeuge zum Fahren, dazu Boot, Batwing und Kampfjet zum Fliegen',
+            'Gotham City mit großer Stadtkarte und Minikarte',
+            'Handy im Spiel mit Internet, Bank und Garage',
+            'Tag und Nacht, Einstellungen für Detailgrad, Auflösung und Schatten',
+            'Steuerung am PC mit Tastatur und Maus, am Handy mit Joysticks',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+        techNotes: [
+            '3D-Szene mit three.js, ohne Build-Tools',
+            'Eine index.html lädt die Skripte, nach Themen in Ordnern geordnet (Gelände, Straßen, Haus, Höhle, Fahrzeuge …)',
+            'Gebaut nach Lageplänen: ein Kartenpixel entspricht 0,2 Metern',
+            'Werkstatt als Teststrecke für die Fahrzeugmodelle',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'platformer', category: 'current',
+        title: '2D Parkour',
+        card: 'Parkour-Spiel in der Seitenansicht: laufen, springen, Kanten greifen und Saltos – an Land und unter Wasser.',
+        lead: 'Ein 2D-Parkour-Spiel im Browser: laufen, springen, rutschen, Kanten greifen und Saltos, dazu Lianen, Eis, Kisten, TNT und eine Unterwasserwelt.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/platformer/', code: 'https://github.com/n-brand/platformer', updated: '2026-12-12',
+        about: [
+            'Das Spielprinzip ist von Plonky und Dreadhead Parkour inspiriert, Figur, Levels und Grafik sind eigen. Zuerst werden die Mechaniken geklärt: Im Testlevel zeigt jede Mechanik einmal mit einem nummerierten Hinweis, wie sie funktioniert. Danach folgen echte Levels, deshalb steht der Status auf „In Arbeit“.',
+            'Neben Land gibt es ein Testlevel unter Wasser mit Schiffswrack, Hai, Orca, Oktopus und Kraken. Auf dem Startbildschirm lassen sich Spielen, Entwicklung, Bauen, Plan und Aussehen wählen.',
+        ],
+        features: [
+            'Laufen, Springen, Rutschen, Kantenhängen, Salto und Abrollen',
+            'Trampoline, Leitern und Lianen mit Schwung',
+            'Eis, Kisten zum Schieben und Ziehen, TNT mit Kettenreaktion, Hebel, Tore und Schlüsseltüren',
+            'Unterwasserwelt mit Schiffswrack, Strömung, Quallen, Hai, Orca, Oktopus und Kraken',
+            'Bauen: eigene Strecken aus Bausteinen, an Land oder unter Wasser',
+            'Aussehen: Farben der Figur ändern',
+            'Spielstand, Notizen und Strecken bleiben im Browser gespeichert',
+        ],
+        tech: ['HTML', 'JavaScript', 'Canvas'],
+        techNotes: [
+            'Eine einzelne HTML-Datei mit Canvas 2D, ohne Build und ohne Bibliotheken',
+            'Levels als Ketten von Bausteinen, gezeichnet aus Zeichen-Karten (Kachel 32 Pixel)',
+            'Dunkelheit in Höhlen wird in einem Drittel der Auflösung gezeichnet (Leistung)',
+            'Testen mit ?debug',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
         slug: 'casino-tycoon', category: 'current',
         title: 'CasinoTycoon',
         card: 'Aufbauspiel im Browser: Vom pleitegegangenen Hinterzimmer zum Casino-Hochhaus – in 3D, nur mit Spielgeld.',
@@ -134,22 +221,24 @@ const projects = [
     {
         slug: 'random', category: 'current',
         title: 'random',
-        card: 'Sammlung kleiner Experimente: begehbare 3D-Welten wie Wayne Manor und Villa, Präsentationen, Minecraft-Tools und Lernseiten – als App installierbar.',
+        card: 'Sammlung kleiner Experimente: begehbare 3D-Welten wie Haus, Villa und Wayne-Berg, Minecraft-Tools, Präsentationen und Lernseiten – als App installierbar.',
         lead: 'Ein Sammelprojekt für Ideen ohne eigenes Projekt: Die Startseite listet begehbare 3D-Welten, Präsentationen, Blockbench-Werkzeuge und Prüfungsvorbereitung als Karten und lässt sich als App installieren.',
         period: 'Oktober 2026 – heute', status: 'Live',
-        live: 'https://n-brand.github.io/random/', code: 'https://github.com/n-brand/random', updated: '2026-11-10',
+        live: 'https://n-brand.github.io/random/', code: 'https://github.com/n-brand/random', updated: '2026-12-12',
         about: [
             'random ist mein Ort für Ideen, die kein eigenes Projekt brauchen. Jede Sache bekommt einen eigenen Ordner mit einer Seite und erscheint auf der Übersicht mit Beschreibung, Datum und Tags.',
-            'Den Kern bilden begehbare 3D-Welten, ganz aus Code mit Three.js gebaut: Haus, Villa mit Pool, ein Wohnwagen, der sich zur Villa ausklappt, ein Berg mit Wayne Manor und Batcave sowie Wayne Manor nach Lageplänen mit Tiefgarage und fahrbaren Fahrzeugen. Dazu kommen die Superhelden als drehbare 3D-Modelle.',
-            'Daneben gibt es eigene Bereiche: Blockbench mit Resource Packs, Cowboyhut und einem Pack-Viewer für Minecraft sowie eine Prüfungsvorbereitung mit Lernkarten und Quiz.',
+            'Den Kern bilden begehbare 3D-Welten, ganz aus Code mit Three.js gebaut: Haus und Villa mit Pool, ein Wohnwagen, der sich zur Villa ausklappt, und ein Berg mit Wayne Manor und Batcave hinter einem Wasserfall. Dazu kommen die Superhelden als drehbare 3D-Modelle.',
+            'Daneben gibt es eigene Bereiche: Blockbench mit Resource Pack, Cowboyhut und einem Pack-Viewer für Minecraft sowie eine Prüfungsvorbereitung mit Lernkarten und Quiz.',
+            'Wenn aus einer Idee ein eigenes Projekt wird, zieht sie aus. Batverse und 2D Parkour sind inzwischen eigene Projekte mit eigenem Repo und stehen in der Übersicht nur noch als Verweis.',
         ],
         features: [
             'Übersicht mit Filter (Sachen/Tests), Suche und Vorschaubildern',
             'Begehbare 3D-Welten mit Tag und Nacht, am PC mit WASD, am Handy mit zwei Joysticks',
-            'Wayne Manor mit Batcave, Tiefgarage, Geistmodus und fahrbaren Fahrzeugen',
+            'Wayne-Berg mit Batcave hinter dem Wasserfall, Aufzug und Bat-Signal bei Nacht',
             'Wohnwagen, der sich auf Knopfdruck zur Villa ausklappt',
             'Retro-Game-Hub-Präsentationen und Superhelden 3D',
             'Blockbench-Bereich mit Resource Pack und Pack-Viewer, Prüfungsvorbereitung mit Lernkarten und Quiz',
+            'Verweise auf die ausgezogenen Projekte Batverse und 2D Parkour',
             'Als App installierbar und offline nutzbar',
         ],
         tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'PWA'],
@@ -367,6 +456,60 @@ const projects = [
             'Eine einzelne, statische HTML-Seite',
             'Farben über CSS-Variablen',
             'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'modul-320', category: 'school',
+        title: 'Modul 320',
+        card: 'Lernseite zum Modul 320 (Objektorientiert programmieren): Kompetenzraster, Aufgaben, UML-Diagramme und Quiz.',
+        lead: 'Eine Lernseite zum Modul 320 „Objektorientiert programmieren“: Ein Kompetenzraster führt von Niveau 1 bis 4 durch elf Aufgaben, mit UML-Diagrammen, Lernzielen zum Abhaken und Quiz.',
+        period: 'November 2026', status: 'Live',
+        live: 'https://marlenzhh.github.io/Modul_320/index.html', code: 'https://github.com/marlenzhh/Modul_320', updated: '2026-11-12',
+        about: [
+            'Oben steht das Kompetenzraster mit vier Bereichen: Modellieren (UML), Delegation, Vererbung und Interfaces sowie Qualität und Dokumentation, je mit vier Niveaus. Gearbeitet wird von links nach rechts, von Niveau 1 bis 4. Ein Zähler zeigt, wie viele der elf Aufgaben erledigt sind.',
+            'Die Aufgaben folgen einer festen Reihenfolge: Klassendiagramm mit HAT-Beziehungen, Klassen und Kapselung, Vererbung und Interfaces, Sequenzdiagramm, Delegation, Polymorphismus, eigene Exceptions, Datenstrukturen und zum Schluss ein eigenes Projekt mit UML und Dokumentation.',
+        ],
+        features: [
+            'Kompetenzraster mit vier Bereichen und je vier Niveaus',
+            'Elf Aufgaben in empfohlener Reihenfolge mit Fortschrittszähler',
+            'UML-Diagramme direkt auf der Seite, die sich dem Hell- und Dunkelmodus anpassen',
+            'Lernziele zum Abhaken, der Stand bleibt im Browser gespeichert',
+            'Quiz mit Bestwert pro Aufgabe auf der Übersicht',
+            'Offline verfügbar',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Mermaid'],
+        techNotes: [
+            'Reines HTML, CSS und JavaScript ohne Framework',
+            'UML-Diagramme mit Mermaid, Farben je nach Design',
+            'Fortschritt, Lernziele und Quiz-Bestwerte im Browser-Speicher',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'm346-lernhilfe', category: 'school', private: true,
+        title: 'M346 Lernhilfe',
+        card: 'Quiz-App zum Modul 346 (Cloud-Lösungen, AWS): Fragen zu allen Kompetenznachweisen, mit Statistik und Lernjournal – als App installierbar.',
+        lead: 'Eine Lernhilfe zum Modul 346 „Cloud-Lösungen konzipieren und realisieren“: Multiple-Choice-Quiz mit 316 Fragen zu neun Themen, Statistik und Lernjournal, als App installierbar und offline nutzbar.',
+        period: 'November 2026 – heute', status: 'In Arbeit',
+        live: null, code: null, updated: '2026-11-12',
+        about: [
+            'Zum Üben vor den Fachgesprächen gibt es ein Quiz mit 316 Fragen, aufgeteilt nach den neun Kompetenznachweisen KN01 bis KN09, von Virtualisierung über IaaS und IaC, Netzwerk und Speicherarten bis zu Skalierung, PaaS und FaaS und Kostenberechnungen. Das Quiz lässt sich nach Thema filtern, die Anzahl der Fragen ist wählbar.',
+            'Nach dem Prüfen erscheint eine Erklärung. Das Lernjournal kann Einträge erfassen und als Markdown exportieren, die Statistik zeigt die Trefferquote gesamt und pro Thema. Das Repo ist privat, deshalb gibt es hier keinen Live-Link.',
+        ],
+        features: [
+            'Multiple-Choice-Quiz mit Einfach- und Mehrfachauswahl',
+            'Themenfilter nach Kompetenznachweis und wählbare Fragenanzahl',
+            'Erklärung nach dem Prüfen, optional mit Screenshots zum Vergrößern',
+            'Statistik mit Trefferquote gesamt und pro Thema',
+            'Lernjournal: Einträge erfassen, bearbeiten, löschen und als Markdown kopieren oder herunterladen',
+            'Als App installierbar und offline nutzbar',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'PWA'],
+        techNotes: [
+            'Reines HTML, CSS und JavaScript ohne Framework',
+            'Fragen als Daten in je einer Datei pro Kompetenznachweis',
+            'Journal und Ergebnisse im Browser-Speicher (localStorage)',
+            'Service Worker für den Offline-Betrieb',
         ],
     },
     {
@@ -619,6 +762,15 @@ const BIG_MAC = [
     ['', '', '', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '#c89461', '', '', ''],
 ];
 
+// Fledermaus des Batsignals: halbe Kontur aus dem Batverse (BAT_SIGNAL_PTS in js/gotham/gotham-polizei.js), gespiegelt
+const BAT_SIGNAL_PTS = [[0, -0.16], [0.05, -0.3], [0.09, -0.18], [0.3, -0.24], [0.62, -0.34], [1, -0.05], [0.78, 0.02], [0.66, 0.24], [0.5, 0.08], [0.36, 0.3], [0.22, 0.12], [0, 0.36]];
+const batPath = (cx, cy, w) => {
+    const s = w / 2, r = v => +v.toFixed(2);
+    const right = BAT_SIGNAL_PTS.map(([x, y]) => [cx + x * s, cy + y * s]);
+    const left = BAT_SIGNAL_PTS.slice(0, -1).reverse().map(([x, y]) => [cx - x * s, cy + y * s]);
+    return 'M' + [...right, ...left].map(([x, y]) => `${r(x)} ${r(y)}`).join('L') + 'Z';
+};
+
 const ART = {
     'swan-calisthenics': `<svg viewBox="0 0 240 140" aria-hidden="true">
         <defs><radialGradient id="glow-swan"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient></defs>
@@ -666,6 +818,107 @@ const ART = {
         </g>
         <path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd43b"/>
         <path d="M214 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+    </svg>`,
+    'm346-lernhilfe': `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="40" y="28" width="132" height="104" rx="14" fill="#c3c6d1"/>
+        <rect x="40" y="22" width="132" height="104" rx="14" fill="#ffffff"/>
+        <rect x="54" y="36" width="72" height="7" rx="3.5" fill="#183153"/>
+        <rect x="54" y="48" width="104" height="5" rx="2.5" fill="#c3c6d1"/>
+        <rect x="54" y="60" width="104" height="16" rx="8" fill="#edf2ff"/>
+        <circle cx="66" cy="68" r="5" fill="none" stroke="#91a7ff" stroke-width="2.4"/>
+        <rect x="78" y="66" width="52" height="4" rx="2" fill="#c3c6d1"/>
+        <rect x="54" y="80" width="104" height="16" rx="8" fill="#d3f9d8"/>
+        <circle cx="66" cy="88" r="6" fill="#40c057"/>
+        <path d="M62.8 88l2.4 2.4 4-4.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="78" y="86" width="64" height="4" rx="2" fill="#8ce99a"/>
+        <rect x="54" y="100" width="104" height="16" rx="8" fill="#edf2ff"/>
+        <circle cx="66" cy="108" r="5" fill="none" stroke="#91a7ff" stroke-width="2.4"/>
+        <rect x="78" y="106" width="40" height="4" rx="2" fill="#c3c6d1"/>
+        <g fill="#ffffff">
+            <circle cx="186" cy="52" r="13"/><circle cx="203" cy="43" r="17"/><circle cx="220" cy="54" r="12"/><rect x="186" y="52" width="34" height="13" rx="6.5"/>
+        </g>
+        <path d="M203 46v13M197.5 54l5.5 5.5 5.5-5.5" fill="none" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="198" cy="100" r="15" fill="#ffd43b"/>
+        <path d="M191 100l5 5 9-10" fill="none" stroke="#183153" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 26l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <circle cx="26" cy="92" r="3" fill="#ffd43b"/>
+    </svg>`,
+    learn: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="32" y="14" width="176" height="26" rx="13" fill="#ffffff"/>
+        <circle cx="52" cy="27" r="6" fill="none" stroke="#a61e4d" stroke-width="2.6"/>
+        <path d="M56.5 31.5l5 5" stroke="#a61e4d" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="70" y="24" width="64" height="6" rx="3" fill="#ffdeeb"/>
+        <g transform="rotate(-6 56 88)">
+            <rect x="22" y="58" width="68" height="64" rx="12" fill="#1864ab"/>
+            <rect x="22" y="53" width="68" height="64" rx="12" fill="#74c0fc"/>
+            <g fill="#ffffff"><circle cx="45" cy="80" r="8"/><circle cx="55" cy="75" r="10"/><circle cx="67" cy="81" r="7"/><rect x="45" y="80" width="22" height="8" rx="4"/></g>
+            <rect x="34" y="100" width="44" height="6" rx="3" fill="#ffffff" opacity=".5"/><rect x="34" y="100" width="26" height="6" rx="3" fill="#ffffff"/>
+        </g>
+        <rect x="86" y="54" width="68" height="68" rx="12" fill="#2b8a3e"/>
+        <rect x="86" y="49" width="68" height="68" rx="12" fill="#8ce99a"/>
+        <path d="M110 72l-10 11 10 11M130 72l10 11-10 11M124 68l-8 30" fill="none" stroke="#183153" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="98" y="104" width="44" height="6" rx="3" fill="#183153" opacity=".25"/><rect x="98" y="104" width="34" height="6" rx="3" fill="#183153"/>
+        <g transform="rotate(6 184 88)">
+            <rect x="150" y="58" width="68" height="64" rx="12" fill="#e0a800"/>
+            <rect x="150" y="53" width="68" height="64" rx="12" fill="#ffd43b"/>
+            <rect x="162" y="65" width="44" height="29" rx="5" fill="#183153"/>
+            <path d="M166 68.5Q176 66 184 71V90Q176 86 166 88.5Z" fill="#ffffff"/>
+            <path d="M202 68.5Q192 66 184 71V90Q192 86 202 88.5Z" fill="#e9ecef"/>
+            <path d="M170 75Q175 73.5 180 76M170 80.5Q175 79 180 81.5M188 76Q193 73.5 198 75M188 81.5Q193 79 198 80.5" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round"/>
+            <path d="M194 64.5h6v14l-3-2.6-3 2.6z" fill="#ff6b6b"/>
+            <rect x="162" y="100" width="44" height="6" rx="3" fill="#183153" opacity=".25"/><rect x="162" y="100" width="12" height="6" rx="3" fill="#183153"/>
+        </g>
+        <circle cx="118" cy="128" r="7" fill="#a9e34b"/>
+        <path d="M114.5 128l2.5 2.5 4.5-5" fill="none" stroke="#183153" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <path d="M222 126l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+    </svg>`,
+    batverse: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <defs>
+            <radialGradient id="bv-glow"><stop offset="0" stop-color="#ffecaa"/><stop offset=".62" stop-color="#ffe28c" stop-opacity=".85"/><stop offset="1" stop-color="#ffe28c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="bv-beam" gradientUnits="userSpaceOnUse" x1="164" y1="74" x2="118" y2="50"><stop offset="0" stop-color="#fff1c0" stop-opacity=".85"/><stop offset="1" stop-color="#fff1c0" stop-opacity=".22"/></linearGradient>
+        </defs>
+        <path d="M164 74L96 50L142 64Z" fill="url(#bv-beam)"/>
+        <ellipse cx="118" cy="40" rx="44" ry="27" fill="url(#bv-glow)"/>
+        <path d="${batPath(118, 41, 54)}" fill="#000000"/>
+        <g fill="#262b3d">
+            <rect x="0" y="92" width="22" height="48"/><rect x="22" y="80" width="18" height="60"/><rect x="40" y="100" width="20" height="40"/>
+            <rect x="60" y="88" width="16" height="52"/><rect x="76" y="108" width="28" height="32"/><rect x="104" y="102" width="32" height="38"/>
+            <rect x="136" y="90" width="18" height="50"/><rect x="154" y="76" width="20" height="64"/><rect x="174" y="98" width="22" height="42"/>
+            <rect x="196" y="86" width="16" height="54"/><rect x="212" y="96" width="28" height="44"/>
+        </g>
+        <rect x="160" y="71" width="10" height="5" rx="2" fill="#4a4f66"/>
+        <g fill="#ffd43b" opacity=".85">
+            <rect x="26" y="88" width="4" height="5"/><rect x="32" y="100" width="4" height="5"/><rect x="5" y="102" width="4" height="5"/><rect x="13" y="114" width="4" height="5"/>
+            <rect x="64" y="96" width="4" height="5"/><rect x="66" y="112" width="4" height="5"/><rect x="108" y="110" width="4" height="5"/><rect x="124" y="118" width="4" height="5"/>
+            <rect x="158" y="86" width="4" height="5"/><rect x="164" y="102" width="4" height="5"/><rect x="140" y="100" width="4" height="5"/><rect x="180" y="108" width="4" height="5"/>
+            <rect x="200" y="96" width="4" height="5"/><rect x="218" y="106" width="4" height="5"/><rect x="226" y="118" width="4" height="5"/>
+        </g>
+        <path d="M30 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".7"/>
+        <path d="M206 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".7"/>
+    </svg>`,
+    platformer: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <g fill="#9a6232">
+            <rect x="10" y="100" width="62" height="36" rx="4"/><rect x="96" y="84" width="48" height="52" rx="4"/><rect x="168" y="68" width="62" height="68" rx="4"/>
+        </g>
+        <g fill="#5cbf3a">
+            <rect x="10" y="100" width="62" height="9" rx="4"/><rect x="96" y="84" width="48" height="9" rx="4"/><rect x="168" y="68" width="62" height="9" rx="4"/>
+        </g>
+        <g fill="#7a4a21">
+            <rect x="22" y="116" width="8" height="8"/><rect x="48" y="122" width="8" height="8"/><rect x="108" y="106" width="8" height="8"/><rect x="124" y="120" width="8" height="8"/><rect x="186" y="92" width="8" height="8"/><rect x="208" y="108" width="8" height="8"/>
+        </g>
+        <path d="M76 134l5-14 5 14zM86 134l5-14 5 14z" fill="#dee2e6"/>
+        <path d="M146 134l5-14 5 14zM156 134l5-14 5 14z" fill="#dee2e6"/>
+        <path d="M60 78Q84 44 104 68" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".85"/>
+        <path d="M120 38l3.2 7 7.6.8-5.7 5 1.7 7.5-6.8-3.9-6.8 3.9 1.7-7.5-5.7-5 7.6-.8z" fill="#ffd43b"/>
+        <g transform="translate(78 56) rotate(-18)">
+            <path d="M0 22L-9 34M0 22L9 30" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <rect x="-7" y="6" width="14" height="19" rx="6" fill="#ff6b6b"/>
+            <circle cx="0" cy="0" r="8" fill="#ffd43b"/>
+            <path d="M-7 12L-15 6M7 12L15 18" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <path d="M30 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <path d="M208 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
     </svg>`,
     'casino-tycoon': `<svg viewBox="0 0 240 140" aria-hidden="true">
         <rect x="64" y="22" width="112" height="100" rx="10" fill="#000" opacity=".3" transform="translate(0 4)"/>
@@ -742,6 +995,27 @@ const ART = {
         <path d="M208 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
         <text x="204" y="84" text-anchor="middle" font-family="Nunito, sans-serif" font-size="16" font-weight="900" fill="#ffffff" opacity=".85">?</text>
         <text x="120" y="124" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="700" letter-spacing="-1" fill="#ecebe6">random<tspan fill="#ff8a4c">.</tspan></text>
+    </svg>`,
+    'modul-320': `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <path d="M120 55V72M54 72H186M54 72V86M186 72V86" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M120 55L112.5 67H127.5Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="80" y="14" width="80" height="44" rx="9" fill="#b84408"/>
+        <rect x="80" y="10" width="80" height="44" rx="9" fill="#ffffff"/>
+        <path d="M80 19a9 9 0 0 1 9-9h62a9 9 0 0 1 9 9v7H80z" fill="#ffd43b"/>
+        <rect x="91" y="33" width="46" height="4" rx="2" fill="#c3c6d1"/><rect x="91" y="42" width="32" height="4" rx="2" fill="#dfe1e6"/>
+        <rect x="14" y="90" width="80" height="40" rx="9" fill="#b84408"/>
+        <rect x="14" y="86" width="80" height="40" rx="9" fill="#ffffff"/>
+        <path d="M14 95a9 9 0 0 1 9-9h62a9 9 0 0 1 9 9v5H14z" fill="#ffc9c9"/>
+        <rect x="25" y="108" width="44" height="4" rx="2" fill="#c3c6d1"/><rect x="25" y="116" width="30" height="4" rx="2" fill="#dfe1e6"/>
+        <rect x="146" y="90" width="80" height="40" rx="9" fill="#b84408"/>
+        <rect x="146" y="86" width="80" height="40" rx="9" fill="#ffffff"/>
+        <path d="M146 95a9 9 0 0 1 9-9h62a9 9 0 0 1 9 9v5H146z" fill="#74c0fc"/>
+        <rect x="157" y="108" width="44" height="4" rx="2" fill="#c3c6d1"/><rect x="157" y="116" width="30" height="4" rx="2" fill="#dfe1e6"/>
+        <circle cx="200" cy="30" r="12" fill="#a9e34b"/>
+        <path d="M194 30l4.5 4.5 8-9" fill="none" stroke="#183153" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="181" cy="52" r="6.5" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".7"/>
+        <path d="M40 24l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+        <circle cx="30" cy="58" r="3" fill="#ffd43b"/>
     </svg>`,
     'minecraft-creations': `<svg viewBox="0 0 240 140" aria-hidden="true">
         <g transform="rotate(-8 50 52)">
@@ -1046,7 +1320,7 @@ const links = (p, withCode) => {
     const out = [];
     if (p.live) out.push(`<a href="${p.live}" ${ext} class="project-link primary">Live ansehen</a>`);
     if (p.code && withCode) out.push(`<a href="${p.code}" ${ext} class="project-link">Code</a>`);
-    if (!out.length && !p.live && !p.code) out.push('<span class="project-link soon">Bald spielbar</span>');
+    if (!out.length && !p.live && !p.code) out.push(`<span class="project-link soon">${p.private ? 'Privates Repo' : 'Bald spielbar'}</span>`);
     return out.join('\n');
 };
 
@@ -1257,7 +1531,113 @@ const INTEREST_ICONS = {
     ai: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 };
 
-function aboutPage() {
+// Entwurf für den Werdegang: schmale Spuren für parallel laufende Zeiträume, daneben pro Zeitabschnitt Projekte und Meilensteine
+function careerTimeline() {
+    const css = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+    const color = slug => (css.match(new RegExp('\\.theme-' + slug + '\\s*\\{[^}]*?--card-bg:\\s*([^;]+);')) || [])[1] || '#183153';
+    const lehre = { cls: 'lehre', title: 'Informatiker EFZ – Applikationsentwicklung', date: '2025 – heute', text: 'Berufslehre mit Schwerpunkt Softwareentwicklung.' };
+    const swan = { cls: 'swan', title: 'Webentwicklung bei Swan Calisthenics', date: 'Juni 2026 – heute', text: 'Ich habe die Website der Community gebaut und betreue sie – vom Design über den Mitgliederbereich bis zum Blog.' };
+    const schule = { cls: 'school', title: 'Sekundarschule', date: '2022 – 2025' };
+    const slices = [
+        { label: 'November 2026', test: /^November 2026/ },
+        { label: 'Oktober 2026', test: /^Oktober 2026/ },
+        { label: 'September 2026', test: /^September 2026/ },
+        { label: 'Mai – Juni 2026', test: /^(Mai – )?Juni 2026$/, start: swan },
+        { label: '2025 – Mai 2026', start: lehre },
+        { label: '2022 – 2025', start: schule },
+    ];
+    // Spuren: Zeilen von … bis (1-basiert, inklusive)
+    const lanes = [
+        { cls: 'lehre', lane: 1, from: 1, to: 5 },
+        { cls: 'swan', lane: 2, from: 1, to: 4 },
+        { cls: 'school', lane: 1, from: 6, to: 6 },
+    ];
+    const legend = [lehre, swan].map(m => `<span class="career-key"><span class="career-line ${m.cls}"></span>${esc(m.title.split(' – ')[0])}</span>`).join('\n');
+    const laneHtml = lanes.map(l => `<div class="career-lane ${l.cls}" style="grid-column: ${l.lane}; grid-row: ${l.from} / ${l.to + 1}"></div>`);
+    const sliceHtml = slices.map((sl, i) => {
+        const chips = sl.test ? projects.filter(p => p.category !== 'official' && sl.test.test(p.period)).map(p => `<a class="career-chip${/heute/.test(p.period) ? ' is-ongoing' : ''}" href="projekte/${p.slug}.html"><span class="career-swatch" style="background-color: ${color(p.slug)}"></span>${esc(p.title)}</a>`) : [];
+        const m = sl.start;
+        return [
+            `<div class="career-slice" style="grid-row: ${i + 1}">`,
+            `    <div class="career-date">${esc(sl.label)}</div>`,
+            ...(chips.length ? ['    <div class="career-chips">', ...chips.map(c => `        ${c}`), '    </div>'] : []),
+            ...(m ? [
+                `    <div class="career-start ${m.cls}">`,
+                `        <span class="career-start-label">Start</span>`,
+                `        <h3>${esc(m.title)}</h3>`,
+                `        <div class="career-start-date">${esc(m.date)}</div>`,
+                ...(m.text ? [`        <p>${esc(m.text)}</p>`] : []),
+                '    </div>',
+            ] : []),
+            '</div>',
+        ].join('\n');
+    });
+    return [
+        '<div class="career-legend" aria-hidden="true">',
+        indent(legend, 4),
+        '    <span class="career-key career-key-note">laufen parallel</span>',
+        '    <span class="career-key"><span class="ongoing-dot"></span>läuft noch</span>',
+        '</div>',
+        '<div class="career">',
+        indent([...laneHtml, ...sliceHtml].join('\n'), 4),
+        '</div>',
+    ].join('\n');
+}
+
+// Entwurf 2 für den Werdegang: waagerechter Zeitstrahl mit Pfeilen, Symbolen und Texten abwechselnd oben und unten (auf dem Handy seitlich wischbar)
+function zeitstrahl() {
+    const css = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+    const color = slug => (css.match(new RegExp('\\.theme-' + slug + '\\s*\\{[^}]*?--card-bg:\\s*([^;]+);')) || [])[1] || '#183153';
+    const ICONS = {
+        book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',
+        code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+        flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+        grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+        star: '<path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16.8 6.4 20.1l1.4-6.3L3 9.5l6.4-.6z"/>',
+        check: '<path d="M5 12.5l5 5 9-10"/>',
+    };
+    const byPeriod = test => projects.filter(p => p.category !== 'official' && test.test(p.period));
+    const items = [
+        { icon: 'book', color: '#74c0fc', title: '2022 – 2025', sub: 'Sekundarschule' },
+        { icon: 'code', color: '#748ffc', title: '2025', sub: 'Informatiker EFZ', text: 'Berufslehre mit Schwerpunkt Softwareentwicklung.', lehre: true },
+        { icon: 'flag', color: '#9775fa', title: 'Mai – Juni 2026', sub: 'Swan Calisthenics', text: 'Ich habe die Website der Community gebaut und betreue sie.', chips: byPeriod(/^(Mai – )?Juni 2026$/), lehre: true, swan: true },
+        { icon: 'grid', color: '#b266e0', title: 'September 2026', chips: byPeriod(/^September 2026/), lehre: true, swan: true },
+        { icon: 'star', color: '#d6459f', title: 'Oktober 2026', chips: byPeriod(/^Oktober 2026/), lehre: true, swan: true },
+        { icon: 'check', color: '#ff6b9d', title: 'November 2026', chips: byPeriod(/^November 2026/), lehre: true, swan: true },
+    ];
+    const li = items.map((it, i) => [
+        `<li class="zt-item${it.lehre ? ' has-lehre' : ''}${it.swan ? ' has-swan' : ''}" style="--n: ${i + 1}; --c: ${it.color}">`,
+        '    <div class="zt-chev"></div>',
+        `    <div class="zt-pin"><span class="zt-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[it.icon]}</svg></span></div>`,
+        '    <div class="zt-text">',
+        `        <h3>${esc(it.title)}</h3>`,
+        ...(it.sub ? [`        <div class="zt-sub">${esc(it.sub)}</div>`] : []),
+        ...(it.text ? [`        <p>${esc(it.text)}</p>`] : []),
+        ...(it.chips && it.chips.length ? [
+            '        <div class="zt-chips">',
+            ...it.chips.map(p => `            <a class="zt-chip${/heute/.test(p.period) ? ' is-ongoing' : ''}" href="projekte/${p.slug}.html"><span class="career-swatch" style="background-color: ${color(p.slug)}"></span>${esc(p.title)}</a>`),
+            '        </div>',
+        ] : []),
+        '    </div>',
+        '</li>',
+    ].join('\n')).join('\n');
+    return [
+        '<div class="zt">',
+        '    <div class="career-legend" aria-hidden="true">',
+        '        <span class="career-key"><span class="career-line lehre"></span>Lehre seit 2025</span>',
+        '        <span class="career-key"><span class="career-line swan"></span>Swan Calisthenics seit Juni 2026</span>',
+        '        <span class="career-key career-key-note">laufen parallel</span>',
+        '        <span class="career-key"><span class="ongoing-dot"></span>läuft noch</span>',
+        '    </div>',
+        '    <ol class="zt-track">',
+        indent(li, 8),
+        '        <li class="zt-lanes" aria-hidden="true"><span class="zt-lane lehre"></span><span class="zt-lane swan"></span></li>',
+        '    </ol>',
+        '</div>',
+    ].join('\n');
+}
+
+function aboutPage(draft = false) {
     const intro = 'Ich bin Nicolas, Informatiker in Ausbildung (EFZ Applikationsentwicklung, seit 2025). Am liebsten baue ich Dinge fürs Web – von der Website meiner Calisthenics-Community bis zu kleinen Tools und Spielen im Browser. Neue Tools probiere ich gern aus, gerade im Bereich KI.';
     const facts = [
         ['Ausbildung', 'Informatiker EFZ – Applikationsentwicklung'],
@@ -1304,12 +1684,21 @@ ${indent(tags(list), 8)}
     <p>${esc(item.text)}</p>
 </div>`).join('\n');
 
+    const werdegangHtml = draft === 'zeitstrahl'
+        ? indent(zeitstrahl(), 20)
+        : draft
+        ? indent(careerTimeline(), 20)
+        : `                    <div class="timeline">
+${indent(timelineItems, 24)}
+                    </div>`;
+
     return `<!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Über mich – Nicolas Brand</title>
+    <title>Über mich${draft ? ' (Entwurf)' : ''} – Nicolas Brand</title>${draft ? `
+    <meta name="robots" content="noindex">` : ''}
     <meta name="description" content="Über Nicolas Brand: Werdegang, Skills und Interessen.">
 ${appHead('./')}
 ${FONT_LINKS}
@@ -1342,9 +1731,7 @@ ${indent(factItems, 16)}
                 <!-- --- Timeline --- -->
                 <section>
                     <h2>Werdegang</h2>
-                    <div class="timeline">
-${indent(timelineItems, 24)}
-                    </div>
+${werdegangHtml}
                 </section>
 
                 <!-- --- Skills --- -->
@@ -1485,6 +1872,8 @@ const list = 'const PRECACHE = [\n' + precache.map(f => `    '${f.startsWith('./
 fs.writeFileSync(swPath, sw.replace(/(\/\/ PRECACHE-START[^\n]*\n)[\s\S]*?(\n\/\/ PRECACHE-END)/, `$1${list}$2`));
 
 fs.writeFileSync(path.join(ROOT, 'ueber-mich.html'), aboutPage());
+fs.writeFileSync(path.join(ROOT, 'ueber-mich-entwurf.html'), aboutPage(true));
+fs.writeFileSync(path.join(ROOT, 'ueber-mich-entwurf-2.html'), aboutPage('zeitstrahl'));
 fs.writeFileSync(path.join(ROOT, 'kontakt.html'), contactPage());
 fs.writeFileSync(indexPath, index);
 console.log('ok', projects.length);
