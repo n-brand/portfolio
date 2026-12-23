@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shooting Gallery – Nicolas Brand</title>
+    <meta name="description" content="Eine Spielesammlung im Browser rund um den Schiessstand: fünf kleine Spiele mit Bestzeiten, Sternen und eigenen Reglern für Maus und Lautstärke.">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0d1a2d">
+    <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/icons/icon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Nicolas B.">
+    <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- --- Sidebar --- -->
+    <aside class="sidebar">
+        <button class="theme-toggle" type="button" aria-label="Hell/Dunkel umschalten" aria-pressed="false">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <div class="profile">
+            <div class="profile-initials" aria-hidden="true">NB</div>
+            <div class="profile-info">
+                <h1 class="profile-name"><a href="../index.html">Nicolas Brand</a></h1>
+                <p class="profile-headline">Webentwicklung · Websites &amp; Web-Tools</p>
+            </div>
+        </div>
+
+        <p class="profile-bio">Ich baue Websites und kleine Web-Tools – von Community-Seiten bis zu Spielen im Browser.</p>
+
+        <!-- --- Navigation --- -->
+        <nav class="nav-menu" aria-label="Hauptnavigation">
+            <a href="../ueber-mich.html" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                <span>Über mich</span>
+            </a>
+            <a href="../index.html#projects" class="nav-link active" data-section="projects">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Projekte</span>
+            </a>
+            <a href="../kontakt.html" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <span>Kontakt</span>
+            </a>
+        </nav>
+
+        <!-- --- Social Links --- -->
+        <div class="social-links">
+            <a href="https://github.com/n-brand" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+                <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span>github.com/n-brand</span>
+            </a>
+        </div>
+
+        <!-- --- Footer --- -->
+        <footer class="footer">
+            <p>&copy; <span id="year"></span> Nicolas Brand</p>
+        </footer>
+    </aside>
+
+    <!-- --- Main Content --- -->
+    <main class="main-content">
+        <article class="detail">
+            <a href="../index.html#projects" class="back-link">← Alle Projekte</a>
+
+            <!-- --- Detail Art --- -->
+            <div class="detail-art theme-shooting-gallery">
+                <span class="card-badge badge-wip">In Arbeit</span>
+                <svg viewBox="0 0 240 140" aria-hidden="true">
+                    <rect x="0" y="104" width="240" height="36" fill="#000" opacity=".25"/>
+                    <circle cx="70" cy="62" r="40" fill="#fff"/><circle cx="70" cy="62" r="40" fill="none" stroke="#fff" stroke-width="2"/>
+                    <circle cx="70" cy="62" r="32" fill="#e8705a"/><circle cx="70" cy="62" r="22" fill="#fff"/><circle cx="70" cy="62" r="13" fill="#e8705a"/><circle cx="70" cy="62" r="5" fill="#ffd43b"/>
+                    <rect x="116" y="70" width="26" height="34" rx="4" fill="#a9d6ea"/><rect x="123" y="58" width="12" height="14" rx="3" fill="#a9d6ea"/>
+                    <rect x="156" y="78" width="26" height="26" rx="4" fill="#f2b84b"/><ellipse cx="169" cy="78" rx="13" ry="4" fill="#ffd97a"/>
+                    <circle cx="206" cy="44" r="14" fill="#ffd43b"/><circle cx="206" cy="44" r="7" fill="#e8705a"/>
+                    <path d="M70 62l30-28M96 28l6 3 1 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+
+            <!-- --- Detail Header --- -->
+            <header class="detail-header">
+                <span class="project-label">Aktuelles Projekt</span>
+                <h1>Shooting Gallery</h1>
+                <p class="detail-lead">Eine Spielesammlung im Browser rund um den Schiessstand: fünf kleine Spiele mit Bestzeiten, Sternen und eigenen Reglern für Maus und Lautstärke.</p>
+                <div class="project-links">
+                    <a href="https://n-brand.github.io/shooting-gallery/" target="_blank" rel="noopener" class="project-link primary">Live ansehen</a>
+                    <a href="https://github.com/n-brand/shooting-gallery" target="_blank" rel="noopener" class="project-link">Code</a>
+                </div>
+            </header>
+
+            <!-- --- Detail Meta --- -->
+            <div class="detail-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Zeitraum</span>
+                    Dezember 2026 – heute
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Status</span>
+                    In Arbeit
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Stand</span>
+                    23. Dezember 2026
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Tech</span>
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- --- Detail Body --- -->
+            <div class="detail-body">
+                <section>
+                    <h2>Über das Projekt</h2>
+                    <p>Auf der Startseite wählst du ein Spiel aus: Schiessstand mit Dosen, Flaschen und Scheiben, Zerstörung von Auto, Mauer und Turm, eine Werkstatt, in der nach Kundenwunsch etwas zusammengesetzt wird, das Trickschuss-Rätsel mit Abprallern und Seilen und ein Parcours auf Zeit.</p>
+                    <p>Alle Spiele teilen sich eine Basis mit Einstellungen für Lautstärke, Maus und Zielen sowie Soundeffekten und ruhiger Hintergrundmusik. Ein Spiel hinzuzufügen oder zu entfernen ist ein Ordner und eine Zeile in einer Liste.</p>
+
+                    <h2>Features</h2>
+                    <ul class="feature-list">
+                        <li>Fünf Spiele: Schiessstand, Zerstörung, Werkstatt, Trickschuss-Rätsel, Parcours auf Zeit</li>
+                        <li>Bestwerte, Sterne und Medaillen je Spiel</li>
+                        <li>Eigene Regler für Lautstärke, Mausempfindlichkeit und Zielen</li>
+                        <li>Soundeffekte und ruhige Hintergrundmusik</li>
+                        <li>Startseite auch am Handy bedienbar</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Technik</h2>
+                    <ul class="feature-list">
+                        <li>ES-Module ohne Framework, jedes Spiel als eigener Ordner mit Beschreibung</li>
+                        <li>Gemeinsame Basis für Anzeige, Ton und Einstellungen</li>
+                        <li>Tests per Node</li>
+                        <li>Gehostet auf GitHub Pages</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- --- Pager --- -->
+            <nav class="detail-pager" aria-label="Weitere Projekte">
+                <a href="soundtracks.html" class="pager-link prev"><span class="meta-label">← Vorheriges Projekt</span>Soundtracks Created with AI</a>
+                <a href="random.html" class="pager-link next"><span class="meta-label">Nächstes Projekt →</span>random</a>
+            </nav>
+        </article>
+    </main>
+</div>
+
+<script src="../javascript/main.js"></script>
+</body>
+</html>

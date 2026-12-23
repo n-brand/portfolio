@@ -54,6 +54,84 @@ const projects = [
         ],
     },
     {
+        slug: 'casino-tycoon', category: 'current',
+        title: 'CasinoTycoon',
+        card: 'Aufbauspiel im Browser: Vom pleitegegangenen Hinterzimmer zum Casino-Hochhaus – in 3D, nur mit Spielgeld.',
+        lead: 'Ein Aufbauspiel im Browser: Du erbst ein Hinterzimmer mit drei Automaten und Schulden und baust daraus Stockwerk für Stockwerk ein Casino.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/CasinoTycoon/', code: 'https://github.com/n-brand/CasinoTycoon', updated: '2026-12-23',
+        about: [
+            'Du übernimmst ein Hinterzimmer mit drei Automaten und einem Berg Schulden. Gäste setzen Geld ein, der Hausvorteil landet in deiner Kasse, der Rest geht in den Gewinntopf. Mit dem Verdienst kaufst du Verbesserungen und zahlst die Schulden in drei Raten ab. Ziel ist das ganze Casino-Hochhaus, spielbar ist bisher Stockwerk 1.',
+            'Es gibt ausschliesslich Spielgeld: keine Zahlungen, keine echten Gewinne, keine Werbung. Die Halle ist in 3D, daneben gibt es eine 2D-Ansicht mit demselben Spielstand.',
+        ],
+        features: [
+            'Automaten, Gäste und Verbesserungen mit Hausvorteil als Stellschraube',
+            'Schulden in drei Raten und Kundenkampf gegen die Spielhalle gegenüber',
+            'Halle in 3D mit 2D-Ansicht als Alternative',
+            'Spielstand im Browser, Offline-Einnahmen und Statistik',
+            'Ruhige Hintergrundmusik mit Klavier',
+            'Als App installierbar (PWA)',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'PWA'],
+        techNotes: [
+            'Reine ES-Module ohne Framework und ohne Abhängigkeiten, Three.js liegt im Projekt',
+            'Spiellogik ohne DOM, alle Zahlen an einer Stelle, Tests und Simulation per Node',
+            'Gewinntabelle zahlt im Schnitt genau 100 % minus Hausvorteil aus',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'soundtracks', category: 'current',
+        title: 'Soundtracks Created with AI',
+        card: 'Musik-App im Stil von YouTube Music für KI-erzeugte Songs – installierbar und offline nutzbar.',
+        lead: 'Eine installierbare Musik-App mit Playlists, Warteschlange und Likes für Songs, die mit KI entstehen.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/SoundtracksCreatedwithAI/', code: 'https://github.com/n-brand/SoundtracksCreatedwithAI', updated: '2026-12-23',
+        about: [
+            'Die App sieht aus und bedient sich wie ein Musik-Streamingdienst: Songs und Playlists, Warteschlange, Likes und Steuerung über die Medien-Tasten des Geräts. Aktuell spielen Platzhalter-Songs, die der Browser per Web Audio selbst erzeugt, dazu Klavierstücke wie „Für Elise“ und das Präludium in C-Dur.',
+            'Echte Songs kommen später als Audiodateien dazu. Alle Songs und Playlists stehen in einer einzigen Liste, ein neuer Eintrag genügt.',
+        ],
+        features: [
+            'Songs und Playlists wie bei einer Musik-App, mit Warteschlange und Likes',
+            'Töne werden live im Browser erzeugt, auch mehrstimmige Klavierstücke',
+            'Steuerung über Sperrbildschirm und Medien-Tasten (Media Session)',
+            'Als App installierbar und offline nutzbar (PWA)',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Web Audio', 'PWA'],
+        techNotes: [
+            'ES-Module ohne Framework und ohne Build-Schritt',
+            'Songliste als JSON-Datei, Ton aus Web Audio oder eigener Audiodatei',
+            'Service Worker: Netz zuerst, offline aus dem Speicher',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
+        slug: 'shooting-gallery', category: 'current',
+        title: 'Shooting Gallery',
+        card: 'Sammlung kleiner Schiessstand-Spiele im Browser: Zielen, Rätsel, Parcours auf Zeit und mehr.',
+        lead: 'Eine Spielesammlung im Browser rund um den Schiessstand: fünf kleine Spiele mit Bestzeiten, Sternen und eigenen Reglern für Maus und Lautstärke.',
+        period: 'Dezember 2026 – heute', status: 'In Arbeit',
+        live: 'https://n-brand.github.io/shooting-gallery/', code: 'https://github.com/n-brand/shooting-gallery', updated: '2026-12-23',
+        about: [
+            'Auf der Startseite wählst du ein Spiel aus: Schiessstand mit Dosen, Flaschen und Scheiben, Zerstörung von Auto, Mauer und Turm, eine Werkstatt, in der nach Kundenwunsch etwas zusammengesetzt wird, das Trickschuss-Rätsel mit Abprallern und Seilen und ein Parcours auf Zeit.',
+            'Alle Spiele teilen sich eine Basis mit Einstellungen für Lautstärke, Maus und Zielen sowie Soundeffekten und ruhiger Hintergrundmusik. Ein Spiel hinzuzufügen oder zu entfernen ist ein Ordner und eine Zeile in einer Liste.',
+        ],
+        features: [
+            'Fünf Spiele: Schiessstand, Zerstörung, Werkstatt, Trickschuss-Rätsel, Parcours auf Zeit',
+            'Bestwerte, Sterne und Medaillen je Spiel',
+            'Eigene Regler für Lautstärke, Mausempfindlichkeit und Zielen',
+            'Soundeffekte und ruhige Hintergrundmusik',
+            'Startseite auch am Handy bedienbar',
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript'],
+        techNotes: [
+            'ES-Module ohne Framework, jedes Spiel als eigener Ordner mit Beschreibung',
+            'Gemeinsame Basis für Anzeige, Ton und Einstellungen',
+            'Tests per Node',
+            'Gehostet auf GitHub Pages',
+        ],
+    },
+    {
         slug: 'random', category: 'current',
         title: 'random',
         card: 'Sammlung kleiner Experimente: begehbare 3D-Welten wie Wayne Manor und Villa, Präsentationen, Minecraft-Tools und Lernseiten – als App installierbar.',
@@ -588,6 +666,40 @@ const ART = {
         </g>
         <path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd43b"/>
         <path d="M214 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffffff" opacity=".8"/>
+    </svg>`,
+    'casino-tycoon': `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="64" y="22" width="112" height="100" rx="10" fill="#000" opacity=".3" transform="translate(0 4)"/>
+        <rect x="64" y="22" width="112" height="100" rx="10" fill="#c92a2a"/>
+        <rect x="64" y="22" width="112" height="20" rx="10" fill="#ffd43b"/>
+        <text x="120" y="37" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#7a1010">CASINO</text>
+        <rect x="76" y="50" width="88" height="40" rx="6" fill="#fff8e6"/>
+        <text x="90" y="79" text-anchor="middle" font-size="24" fill="#c92a2a">7</text>
+        <text x="120" y="79" text-anchor="middle" font-size="24" fill="#c92a2a">7</text>
+        <text x="150" y="79" text-anchor="middle" font-size="24" fill="#c92a2a">7</text>
+        <circle cx="152" cy="106" r="8" fill="#ffd43b"/><rect x="80" y="100" width="40" height="10" rx="5" fill="#7a1010"/>
+        <circle cx="38" cy="100" r="16" fill="#1c7c4a"/><circle cx="38" cy="100" r="16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><circle cx="38" cy="100" r="7" fill="#fff"/>
+        <circle cx="206" cy="92" r="16" fill="#3b5bdb"/><circle cx="206" cy="92" r="16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><circle cx="206" cy="92" r="7" fill="#fff"/>
+        <path d="M30 34l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#ffd43b"/>
+        <path d="M208 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#ffd43b"/>
+    </svg>`,
+    soundtracks: `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="70" y="18" width="100" height="100" rx="14" fill="#000" opacity=".35" transform="translate(0 4)"/>
+        <defs><linearGradient id="sg-cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2a6d"/><stop offset="1" stop-color="#05d9e8"/></linearGradient></defs>
+        <rect x="70" y="18" width="100" height="100" rx="14" fill="url(#sg-cover)"/>
+        <circle cx="120" cy="68" r="30" fill="#0b0d1a" opacity=".85"/>
+        <path d="M110 52v32l28-16z" fill="#fff"/>
+        <path d="M24 70h6M36 56v28M48 62v16M58 48v44" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <path d="M182 48v44M194 58v24M206 42v56M216 62v16" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <circle cx="30" cy="112" r="3" fill="#ffd43b"/><circle cx="212" cy="24" r="3" fill="#ffd43b"/>
+    </svg>`,
+    'shooting-gallery': `<svg viewBox="0 0 240 140" aria-hidden="true">
+        <rect x="0" y="104" width="240" height="36" fill="#000" opacity=".25"/>
+        <circle cx="70" cy="62" r="40" fill="#fff"/><circle cx="70" cy="62" r="40" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="70" cy="62" r="32" fill="#e8705a"/><circle cx="70" cy="62" r="22" fill="#fff"/><circle cx="70" cy="62" r="13" fill="#e8705a"/><circle cx="70" cy="62" r="5" fill="#ffd43b"/>
+        <rect x="116" y="70" width="26" height="34" rx="4" fill="#a9d6ea"/><rect x="123" y="58" width="12" height="14" rx="3" fill="#a9d6ea"/>
+        <rect x="156" y="78" width="26" height="26" rx="4" fill="#f2b84b"/><ellipse cx="169" cy="78" rx="13" ry="4" fill="#ffd97a"/>
+        <circle cx="206" cy="44" r="14" fill="#ffd43b"/><circle cx="206" cy="44" r="7" fill="#e8705a"/>
+        <path d="M70 62l30-28M96 28l6 3 1 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
     </svg>`,
     random: `<svg viewBox="0 0 240 140" aria-hidden="true">
         <ellipse cx="92" cy="92" rx="26" ry="3.6" fill="#7a2b90" opacity=".45"/>

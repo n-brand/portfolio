@@ -645,6 +645,30 @@ h2 {
     --card-link: #ffd43b;
 }
 
+.theme-casino-tycoon {
+    --card-bg: #7a1010;
+    --card-text: #ffffff;
+    --card-muted: #f5d0d0;
+    --card-shade: #4d0a0a;
+    --card-link: #ffd43b;
+}
+
+.theme-soundtracks {
+    --card-bg: #1b1233;
+    --card-text: #ffffff;
+    --card-muted: #cfc4ea;
+    --card-shade: #0e0a1e;
+    --card-link: #05d9e8;
+}
+
+.theme-shooting-gallery {
+    --card-bg: #2b2f36;
+    --card-text: #ffffff;
+    --card-muted: #c6ccd6;
+    --card-shade: #171a1f;
+    --card-link: #f2b84b;
+}
+
 .theme-random {
     --card-bg: #ae3ec9;
     --card-text: #ffffff;
